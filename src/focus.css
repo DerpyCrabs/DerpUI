@@ -1,30 +1,25 @@
 /* ==========================================================================
    @derpycrabs/ui — Keyboard-Only Focus Ring Discipline
-   No !important. Pointer clicks suppress rings; keyboard navigation shows a
-   crisp accent ring. Frameless inputs (.derp-input-bare) opt out cleanly.
+   No !important. Uses :where() for low specificity so component-owned focus
+   containers (composers, search pills, .derp-input-bare) override cleanly.
    ========================================================================== */
 
-:root[data-input-method='pointer'] :is(button, a, input, select, textarea, summary, [tabindex]):focus {
+:where(:root[data-input-method='pointer']) :where(button, a, input, select, textarea, summary, [tabindex]):focus {
   outline: none;
 }
 
-:root[data-input-method='keyboard']
-  :is(button, a, input:not(.derp-input-bare), select, textarea, summary):focus-visible,
-.keyboard-nav
-  :is(button, a, input:not(.derp-input-bare), select, textarea, summary):focus-visible {
+:where(:root[data-input-method='keyboard'], .keyboard-nav)
+  :where(button, a, input:not(.derp-input-bare), select, textarea:not(.derp-input-bare), summary):focus-visible {
   outline: 2px solid var(--derp-accent);
   outline-offset: 2px;
 }
 
-:root[data-input-method='keyboard']
-  :is(.derp-popover, .derp-menu, .derp-palette, .derp-dialog)
-  :is(button, a, summary):focus-visible,
-.keyboard-nav
-  :is(.derp-popover, .derp-menu, .derp-palette, .derp-dialog)
-  :is(button, a, summary):focus-visible {
+:where(:root[data-input-method='keyboard'], .keyboard-nav)
+  :where(.derp-popover, .derp-menu, .derp-palette, .derp-dialog)
+  :where(button, a, summary):focus-visible {
   outline-offset: -2px;
 }
 
-:is(.derp-popover, .derp-menu, .derp-palette, .derp-dialog, .derp-input-bare):focus-visible {
+:where(.derp-popover, .derp-menu, .derp-palette, .derp-dialog, .derp-input-bare):focus-visible {
   outline: none;
 }
