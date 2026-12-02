@@ -1,0 +1,27 @@
+/* ==========================================================================
+   @derpycrabs/ui — Shared Tab / Sidebar Navigation Row
+   ========================================================================== */
+
+.derp-tab-row,
+.bookmarks .folder-link,
+.unified .tab-button {
+  min-height: var(--tab-row-height);
+  border-radius: 7px;
+  color: var(--derp-muted);
+  border: 1px solid transparent;
+  box-shadow: none;
+}
+
+.derp-tab-row.active,
+.bookmarks .folder-link[aria-current],
+.unified .tab-button.active {
+  background: var(--derp-raised);
+  color: var(--derp-text);
+}
+
+.derp-tab-row:hover:not(.active),
+.bookmarks .folder-link:hover:not([aria-current]),
+.unified .tab-button:hover:not(.active) {
+  background: rgb(255 255 255 / 4.5%);
+  color: var(--derp-text);
+}

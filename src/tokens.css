@@ -1,0 +1,191 @@
+/* ==========================================================================
+   @derpycrabs/ui — Unified Design Tokens
+   Single source of truth for DerpEcosystem, DerpBird, and Derp Media Server.
+   Matte obsidian tonal ladder + Everforest-harmonized sage accent.
+   ========================================================================== */
+
+:root,
+.preferences-theme {
+  /* Core tonal ladder (dark default) */
+  --derp-bg: #141517;
+  --derp-panel: #1b1d20;
+  --derp-raised: #24272b;
+  --derp-hover: #2d3137;
+  --derp-press: #353a42;
+
+  /* Foreground */
+  --derp-text: #eef0f2;
+  --derp-muted: #969ca6;
+  --derp-subtle: #78808c;
+
+  /* Hairlines & control edges */
+  --derp-line: rgb(255 255 255 / 7%);
+  --derp-line-strong: rgb(255 255 255 / 12%);
+  --derp-control-edge: rgb(255 255 255 / 11%);
+  --derp-control-edge-hover: rgb(255 255 255 / 20%);
+
+  /* Accent (Everforest sage) */
+  --derp-accent: #8ebaa5;
+  --derp-accent-hover: #9fc7b4;
+  --derp-accent-press: #7da994;
+  --derp-accent-soft: rgb(142 186 165 / 15%);
+  --derp-accent-text: #c2e0d1;
+  --derp-accent-ink: #111513;
+
+  /* Status */
+  --derp-warn: #e2b07a;
+  --derp-warn-soft: rgb(226 176 122 / 14%);
+  --derp-error: #e07b7b;
+  --derp-error-soft: rgb(224 123 123 / 18%);
+  --derp-info: #7da9b8;
+  --derp-focus-ring: color-mix(in srgb, var(--derp-accent) 44%, transparent);
+
+  /* Shared z-index scale */
+  --derp-z-base: 1;
+  --derp-z-sticky: 20;
+  --derp-z-dropdown: 60;
+  --derp-z-overlay: 80;
+  --derp-z-modal: 100;
+  --derp-z-popover: 120;
+  --derp-z-toast: 150;
+  --derp-z-fullscreen: 200;
+
+  /* Desaturated semantic icon tints */
+  --color-blue-500: #7ca9d6;
+  --color-cyan-500: #7ab8bc;
+  --color-emerald-500: #7eb899;
+  --color-green-500: #87ba95;
+  --color-orange-500: #d49a6a;
+  --color-purple-500: #b294c9;
+  --color-red-500: #d68080;
+  --color-yellow-500: #d2bc76;
+  --color-amber-500: #d2b470;
+
+  /* Concentric geometry: outer = inset + inner */
+  --derp-radius-window: 12px;
+  --derp-radius-surface: 14px;
+  --derp-inset-surface: 6px;
+  --derp-radius-item: calc(var(--derp-radius-surface) - var(--derp-inset-surface));
+  --derp-radius-control: 6px;
+  --derp-radius-input: 8px;
+  --derp-radius-dialog: 12px;
+
+  /* Elevation */
+  --derp-shadow-popover:
+    0 18px 48px rgb(0 0 0 / 54%),
+    0 2px 8px rgb(0 0 0 / 28%),
+    inset 0 1px 0 rgb(255 255 255 / 6%);
+  --derp-shadow-dialog:
+    0 28px 80px rgb(0 0 0 / 62%),
+    0 4px 16px rgb(0 0 0 / 32%),
+    inset 0 1px 0 rgb(255 255 255 / 7%);
+
+  /* Motion */
+  --derp-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --derp-motion-control: 130ms;
+  --derp-motion-surface: 165ms;
+
+  /* Typography */
+  --derp-font-sans: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --derp-font-mono: ui-monospace, 'DejaVu Sans Mono', monospace;
+
+  /* Tab rail metrics */
+  --tab-rail-inset: 6px;
+  --tab-content-inset: 8px;
+  --tab-child-indent: 18px;
+  --tab-row-gap: 3px;
+  --tab-row-height: 32px;
+
+  /* Legacy alias layer so consumers migrating off --pref-* stay consistent */
+  --pref-bg: var(--derp-bg);
+  --pref-panel: var(--derp-panel);
+  --pref-raised: var(--derp-raised);
+  --pref-hover: var(--derp-hover);
+  --pref-press: var(--derp-press);
+  --pref-text: var(--derp-text);
+  --pref-muted: var(--derp-muted);
+  --pref-line: var(--derp-line);
+  --pref-line-strong: var(--derp-line-strong);
+  --pref-control-edge: var(--derp-control-edge);
+  --pref-focus: var(--derp-accent);
+  --pref-focus-soft: var(--derp-accent-soft);
+  --pref-error: var(--derp-error);
+
+  --window-radius: var(--derp-radius-window);
+  --radius-surface: var(--derp-radius-surface);
+  --inset-surface: var(--derp-inset-surface);
+  --radius-item: var(--derp-radius-item);
+  --radius-control: var(--derp-radius-control);
+  --motion-control: var(--derp-motion-control);
+  --motion-surface: var(--derp-motion-surface);
+  --motion-ease: var(--derp-ease);
+
+  /* Shadcn / Tailwind semantic tokens */
+  --background: var(--derp-bg);
+  --foreground: var(--derp-text);
+  --card: var(--derp-bg);
+  --card-foreground: var(--derp-text);
+  --popover: var(--derp-panel);
+  --popover-foreground: var(--derp-text);
+  --secondary: var(--derp-raised);
+  --secondary-foreground: var(--derp-text);
+  --muted: var(--derp-panel);
+  --muted-foreground: var(--derp-muted);
+  --accent: var(--derp-hover);
+  --accent-foreground: var(--derp-text);
+  --border: var(--derp-line);
+  --input: var(--derp-control-edge);
+  --ring: var(--derp-accent);
+  --sidebar: var(--derp-bg);
+  --sidebar-foreground: var(--derp-text);
+  --sidebar-primary: var(--derp-accent);
+  --sidebar-primary-foreground: var(--derp-accent-ink);
+  --sidebar-accent: var(--derp-raised);
+  --sidebar-accent-foreground: var(--derp-text);
+  --sidebar-border: var(--derp-line);
+  --sidebar-ring: var(--derp-accent);
+
+  color-scheme: dark;
+}
+
+:root[data-theme='light'],
+[data-theme='light'],
+.preferences-theme[data-theme='light'],
+.preferences-theme.pref-light {
+  --derp-bg: #fafafa;
+  --derp-panel: #ffffff;
+  --derp-raised: #f2f2f4;
+  --derp-hover: #e7e7eb;
+  --derp-press: #dcdce2;
+
+  --derp-text: #202024;
+  --derp-muted: #606069;
+  --derp-subtle: #787882;
+
+  --derp-line: #d6d6dc;
+  --derp-line-strong: #c4c4cc;
+  --derp-control-edge: #777780;
+  --derp-control-edge-hover: #52525c;
+
+  --derp-accent: #0069b5;
+  --derp-accent-hover: #005899;
+  --derp-accent-press: #004980;
+  --derp-accent-soft: rgb(0 105 181 / 12%);
+  --derp-accent-text: #005596;
+  --derp-accent-ink: #ffffff;
+
+  --derp-warn: #b4690e;
+  --derp-warn-soft: rgb(180 105 14 / 12%);
+  --derp-error: #b42323;
+  --derp-error-soft: rgb(180 35 35 / 12%);
+  --derp-info: #0069b5;
+
+  --derp-shadow-popover:
+    0 12px 32px rgb(0 0 0 / 16%),
+    0 2px 6px rgb(0 0 0 / 8%);
+  --derp-shadow-dialog:
+    0 20px 60px rgb(0 0 0 / 22%),
+    0 4px 12px rgb(0 0 0 / 10%);
+
+  color-scheme: light;
+}

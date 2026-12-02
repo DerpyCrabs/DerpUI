@@ -1,0 +1,584 @@
+/* ==========================================================================
+   @derpycrabs/ui — Shared UI Primitives
+   Strict component scoping: zero !important, zero broad tag selectors inside
+   generic containers like [role='dialog'] input.
+   ========================================================================== */
+
+.preferences-theme {
+  color: var(--derp-text);
+  font: 14px/1.5 var(--derp-font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+.preferences-theme h2 {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0;
+  margin: 0;
+}
+.preferences-theme p {
+  color: var(--derp-muted);
+  font-size: 13px;
+  line-height: 1.55;
+  margin: 5px 0 0;
+}
+.preferences-theme button {
+  cursor: default;
+}
+.preferences-theme button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+/* ── Settings / Preferences Layout ── */
+.pref-section {
+  padding: 16px 0;
+  border-top: 1px solid var(--derp-line);
+}
+.pref-section > header {
+  margin-bottom: 10px;
+}
+.pref-section-body {
+  display: grid;
+  gap: 16px;
+}
+.pref-fields {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 28px 12px;
+  align-items: start;
+}
+.pref-field {
+  display: contents;
+}
+.pref-field > label {
+  padding-top: 8px;
+  text-align: end;
+  font-weight: 500;
+  font-size: 13px;
+}
+.pref-field-control {
+  min-width: 0;
+}
+.pref-field-control input[aria-invalid='true'],
+.derp-input[aria-invalid='true'] {
+  border-color: var(--derp-error);
+}
+.pref-field-control .pref-error {
+  color: var(--derp-error);
+}
+
+/* ── Explicit Form Inputs (never matched globally inside arbitrary dialogs) ── */
+.pref-input,
+.pref-field-control > :is(input:not([type='checkbox']):not([type='radio']):not([type='range']), select),
+.derp-input,
+.derp-select {
+  width: 100%;
+  min-height: 36px;
+  background: var(--derp-bg);
+  border: 1px solid var(--derp-control-edge);
+  border-radius: var(--derp-radius-input);
+  padding: 7px 10px;
+  color: var(--derp-text);
+  font: inherit;
+  transition:
+    border-color var(--derp-motion-control) var(--derp-ease),
+    background-color var(--derp-motion-control) var(--derp-ease);
+}
+.pref-input:hover:not(:disabled),
+.pref-field-control > :is(input:not([type='checkbox']):not([type='radio']):not([type='range']), select):hover:not(:disabled),
+.derp-input:hover:not(:disabled),
+.derp-select:hover:not(:disabled) {
+  border-color: var(--derp-control-edge-hover);
+}
+.pref-input::placeholder,
+.derp-input::placeholder {
+  color: var(--derp-subtle);
+}
+
+/* Frameless inline search/command input */
+.derp-input-bare {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  color: var(--derp-text);
+  font: inherit;
+  outline: none;
+  box-shadow: none;
+}
+.derp-input-bare::placeholder {
+  color: var(--derp-subtle);
+}
+
+/* ── Checkboxes & Switches ── */
+.pref-check-row {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+.pref-check-row input:not([switch]):not([role='switch']) {
+  appearance: none;
+  position: relative;
+  width: 18px;
+  height: 18px;
+  margin: 2px 0 0;
+  border: 1px solid var(--derp-control-edge);
+  border-radius: 5px;
+  background: var(--derp-bg);
+  flex-shrink: 0;
+  transition:
+    background-color var(--derp-motion-control) var(--derp-ease),
+    border-color var(--derp-motion-control) var(--derp-ease);
+}
+.pref-check-row input:not([switch]):not([role='switch']):hover {
+  background: var(--derp-raised);
+  border-color: var(--derp-control-edge-hover);
+}
+.pref-check-row input:not([switch]):not([role='switch']):checked {
+  border-color: var(--derp-accent);
+  background: var(--derp-accent);
+}
+.pref-check-row input:not([switch]):not([role='switch']):checked::after {
+  content: '';
+  position: absolute;
+  width: 9px;
+  height: 5px;
+  left: 3px;
+  top: 4px;
+  border-left: 2px solid var(--derp-accent-ink);
+  border-bottom: 2px solid var(--derp-accent-ink);
+  transform: rotate(-45deg);
+}
+.pref-check-row label {
+  font-weight: 500;
+  cursor: default;
+}
+.pref-check-row p {
+  margin-top: 3px;
+}
+
+.derp-switch,
+input[type='checkbox']:is([switch], [role='switch']) {
+  appearance: none;
+  position: relative;
+  width: 34px;
+  flex: 0 0 34px;
+  height: 20px;
+  border: 0;
+  border-radius: 99px;
+  background: var(--derp-hover);
+  box-shadow: inset 0 0 0 1px var(--derp-control-edge);
+  transition:
+    background-color 150ms var(--derp-ease),
+    box-shadow 150ms var(--derp-ease);
+}
+.derp-switch::before,
+input[type='checkbox']:is([switch], [role='switch'])::before {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #d8dde3;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 35%);
+  transition: transform 150ms var(--derp-ease), background-color 150ms var(--derp-ease);
+}
+.derp-switch:checked,
+input[type='checkbox']:is([switch], [role='switch']):checked {
+  background: var(--derp-accent);
+  box-shadow: none;
+}
+.derp-switch:checked::before,
+input[type='checkbox']:is([switch], [role='switch']):checked::before {
+  transform: translateX(14px);
+  background: var(--derp-accent-ink);
+}
+
+/* Decorative switch track for <button role="switch" aria-checked="true|false"> rows */
+.derp-switch-track {
+  display: inline-block;
+  position: relative;
+  width: 34px;
+  flex: 0 0 34px;
+  height: 20px;
+  border-radius: 99px;
+  background: var(--derp-hover);
+  box-shadow: inset 0 0 0 1px var(--derp-control-edge);
+  transition:
+    background-color 150ms var(--derp-ease),
+    box-shadow 150ms var(--derp-ease);
+}
+.derp-switch-track::before {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #d8dde3;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 35%);
+  transition: transform 150ms var(--derp-ease), background-color 150ms var(--derp-ease);
+}
+[aria-checked='true'] > .derp-switch-track,
+.derp-switch-track[data-checked='true'] {
+  background: var(--derp-accent);
+  box-shadow: none;
+}
+[aria-checked='true'] > .derp-switch-track::before,
+.derp-switch-track[data-checked='true']::before {
+  transform: translateX(14px);
+  background: var(--derp-accent-ink);
+}
+
+/* ── Buttons ── */
+.pref-button,
+.derp-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 34px;
+  padding: 6px 13px;
+  border: 1px solid var(--derp-line-strong);
+  border-radius: 7px;
+  background: var(--derp-raised);
+  color: var(--derp-text);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition:
+    background-color var(--derp-motion-control) var(--derp-ease),
+    border-color var(--derp-motion-control) var(--derp-ease),
+    color var(--derp-motion-control) var(--derp-ease);
+}
+.pref-button:hover:not(:disabled),
+.derp-button:hover:not(:disabled) {
+  background: var(--derp-hover);
+  border-color: var(--derp-control-edge-hover);
+}
+.pref-button:active:not(:disabled),
+.derp-button:active:not(:disabled) {
+  background: var(--derp-press);
+}
+.pref-button.primary,
+.derp-button.primary {
+  background: var(--derp-accent);
+  border-color: transparent;
+  color: var(--derp-accent-ink);
+  font-weight: 600;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 22%);
+}
+.pref-button.primary:hover:not(:disabled),
+.derp-button.primary:hover:not(:disabled) {
+  background: var(--derp-accent-hover);
+  border-color: transparent;
+}
+.pref-button.primary:active:not(:disabled),
+.derp-button.primary:active:not(:disabled) {
+  background: var(--derp-accent-press);
+  color: var(--derp-accent-ink);
+}
+.pref-button.ghost,
+.derp-button.ghost {
+  background: transparent;
+  border-color: transparent;
+}
+.pref-button.ghost:hover:not(:disabled),
+.derp-button.ghost:hover:not(:disabled) {
+  background: var(--derp-hover);
+}
+
+.pref-icon-button,
+.derp-icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  border: 0;
+  border-radius: var(--derp-radius-control);
+  color: var(--derp-muted);
+  background: transparent;
+  transition:
+    background-color var(--derp-motion-control) var(--derp-ease),
+    color var(--derp-motion-control) var(--derp-ease);
+}
+.pref-icon-button:hover:not(:disabled),
+.derp-icon-button:hover:not(:disabled) {
+  background: var(--derp-raised);
+  color: var(--derp-text);
+}
+.derp-close-button:hover:not(:disabled),
+.derp-icon-button[data-tone='danger']:hover:not(:disabled) {
+  background: var(--derp-error-soft);
+  color: var(--derp-error);
+}
+
+/* ── Keycap Badge ── */
+.derp-kbd {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 5px;
+  border-radius: 5px;
+  background: var(--derp-raised);
+  border: 1px solid var(--derp-line-strong);
+  color: var(--derp-text);
+  font: 500 10.5px/1.2 var(--derp-font-mono);
+}
+
+/* ── Floating Surfaces (Dialogs, Popovers, Menus, Command Palettes) ── */
+.pref-dialog,
+.derp-dialog {
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: 400px;
+  max-width: calc(100vw - 32px);
+  height: fit-content;
+  max-height: calc(100vh - 32px);
+  overflow: auto;
+  background: var(--derp-panel);
+  border: 1px solid var(--derp-line-strong);
+  border-radius: var(--derp-radius-dialog);
+  padding: 16px;
+  box-shadow: var(--derp-shadow-dialog);
+  z-index: 120;
+}
+.pref-dialog::backdrop,
+.derp-dialog::backdrop {
+  background: rgb(0 0 0 / 56%);
+}
+.pref-dialog-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+.pref-dialog-heading h2 {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+}
+.pref-dialog-heading .pref-icon-button {
+  margin: -5px -5px -5px 0;
+}
+.pref-dialog .pref-dialog-description {
+  margin: 4px 0 12px;
+  font-size: 13px;
+  line-height: 20px;
+}
+.pref-dialog .pref-fields {
+  display: block;
+}
+.pref-dialog .pref-field {
+  display: block;
+  margin-top: 12px;
+}
+.pref-dialog .pref-field:first-child {
+  margin-top: 0;
+}
+.pref-dialog .pref-field > label {
+  display: block;
+  text-align: start;
+  padding: 0;
+  margin: 0 0 6px;
+}
+.pref-dialog .pref-field-control > input {
+  min-height: 34px;
+  padding: 6px 10px;
+}
+.pref-dialog footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 12px;
+}
+.pref-dialog footer .pref-button {
+  min-height: 32px;
+  padding: 5px 12px;
+}
+
+.derp-popover,
+.derp-menu {
+  background: var(--derp-panel);
+  border: 1px solid var(--derp-line-strong);
+  border-radius: var(--derp-radius-surface);
+  box-shadow: var(--derp-shadow-popover);
+  color: var(--derp-text);
+}
+
+.derp-menu {
+  padding: var(--derp-inset-surface);
+}
+
+.derp-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 32px;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: var(--derp-radius-item);
+  background: transparent;
+  color: var(--derp-text);
+  font: inherit;
+  text-align: left;
+  transition: background-color 110ms var(--derp-ease);
+}
+.derp-menu-item:hover:not(:disabled),
+.derp-menu-item[aria-selected='true'] {
+  background: var(--derp-raised);
+}
+
+/* Unified Command Palette / Launcher surface (icon + bare input + results + kbd footer) */
+.derp-palette {
+  background: var(--derp-panel);
+  border: 1px solid var(--derp-line-strong);
+  border-radius: var(--derp-radius-surface);
+  box-shadow: var(--derp-shadow-dialog);
+  padding: 0;
+  overflow: hidden;
+  color: var(--derp-text);
+}
+.derp-palette-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--derp-line);
+  background: var(--derp-panel);
+}
+.derp-palette-header > svg {
+  color: var(--derp-accent);
+  flex-shrink: 0;
+}
+.derp-palette-list {
+  padding: 6px;
+}
+.derp-palette-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: var(--derp-radius-item);
+  background: transparent;
+  color: var(--derp-text);
+  text-align: left;
+  transition: background-color 110ms var(--derp-ease);
+}
+.derp-palette-option:hover {
+  background: rgb(255 255 255 / 4.5%);
+}
+.derp-palette-option[aria-selected='true'] {
+  background: var(--derp-raised);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 6%);
+}
+.derp-palette-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  background: var(--derp-bg);
+  border-top: 1px solid var(--derp-line);
+  padding: 8px 14px;
+  font-size: 11.5px;
+  color: var(--derp-muted);
+}
+.derp-palette-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.derp-palette-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 96px;
+  padding: 16px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--derp-muted);
+}
+
+/* Resource / Quota / Progress Meter */
+.derp-meter {
+  position: relative;
+  height: 6px;
+  border-radius: 99px;
+  background: var(--derp-raised);
+  overflow: hidden;
+}
+.derp-meter[data-size='sm'] {
+  height: 4px;
+}
+.derp-meter-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--derp-accent);
+  transition: width 160ms var(--derp-ease), background-color 160ms var(--derp-ease);
+}
+.derp-meter-fill[data-level='warn'] {
+  background: var(--derp-warn);
+}
+.derp-meter-fill[data-level='crit'] {
+  background: var(--derp-error);
+}
+.derp-meter-fill[data-indeterminate='true'] {
+  width: 36%;
+  animation: derp-meter-indeterminate 1.2s var(--derp-ease) infinite;
+}
+.derp-meter-value[data-level='warn'] {
+  color: var(--derp-warn);
+}
+.derp-meter-value[data-level='crit'] {
+  color: var(--derp-error);
+}
+@keyframes derp-meter-indeterminate {
+  0% { transform: translateX(-110%); }
+  100% { transform: translateX(300%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .derp-meter-fill[data-indeterminate='true'] {
+    animation: none;
+    width: 100%;
+    opacity: 0.45;
+  }
+}
+
+@media (max-width: 520px) {
+  .pref-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pref-field {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+  .pref-field > label {
+    text-align: start;
+    padding: 0;
+  }
+  .pref-dialog,
+  .derp-dialog {
+    padding: 16px;
+  }
+}
+
+.preferences-theme.pref-light .pref-button.primary,
+.preferences-theme[data-theme='light'] .pref-button.primary,
+[data-theme='light'] .derp-button.primary {
+  background: #29292d;
+  border-color: #29292d;
+  color: #ffffff;
+}
